@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ff4e8b,#6a11cb);
+font-family:'Poppins',sans-serif;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+
+.page{
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100%;
+width:100%;
+padding:20px;
+animation:show 1s;
+}
+
+.active{
+display:flex;
+}
+
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:55px;
+text-shadow:0 0 15px #fff;
+}
+
+
+p{
+font-size:20px;
+margin:20px;
+}
+
+
+button{
+
+padding:15px 40px;
+border:none;
+border-radius:50px;
+font-size:20px;
+font-weight:bold;
+background:white;
+color:#ff3f8e;
+box-shadow:0 0 20px white;
+cursor:pointer;
+
+}
+
+
+button:hover{
+transform:scale(1.1);
+}
+
+
+.heart{
+
+position:absolute;
+bottom:-30px;
+font-size:30px;
+animation:heart 7s linear infinite;
+
+}
+
+
+.h1{
+left:10%;
+animation-delay:1s;
+}
+
+.h2{
+left:40%;
+animation-delay:3s;
+}
+
+.h3{
+left:70%;
+animation-delay:5s;
+}
+
+
+@keyframes heart{
+
+0%{
+transform:translateY(0);
+opacity:1;
+}
+
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+
+}
+
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:scale(.7);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+.open{
+
+font-family:'Great Vibes';
+font-size:80px;
+color:#fff;
+animation:glow 1.5s infinite alternate;
+
+}
+
+
+@keyframes glow{
+
+from{
+text-shadow:0 0 10px white;
+}
+
+to{
+text-shadow:0 0 40px pink;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="heart h1">❤️</div>
+<div class="heart h2">💖</div>
+<div class="heart h3">💕</div>
+
+
+
+<div class="page active" id="page1">
+
+<div class="open">
+OPEN 💌
+</div>
+
+<br>
+
+<button onclick="next(2)">
+Open Surprise ✨
+</button>
+
+</div>
+
+
+
+<div class="page" id="page2">
+
+<h1>
+Happy Birthday<br>
+To My Princess 👑❤️
+</h1>
+
+<p>
+You are the most special person in my life.
+Your smile makes my world beautiful. 💕
+</p>
+
+
+<button onclick="next(3)">
+Start Surprise 🎁
+</button>
+
+
+</div>
+<!-- PAGE 3 : CAKE CUTTING -->
+
+<div class="page" id="page3">
+
+<h1>
+Birthday Cake Time 🎂
+</h1>
+
+<div class="cake">
+🎂
+</div>
+
+<p>
+Make a wish my princess ✨<br>
+Let's cut the cake ❤️
+</p>
+
+<button onclick="cutCake()">
+Cut Cake 🔪
+</button>
+
+<audio id="song">
+<source src="https://www2.cs.uic.edu/~i101/SoundFiles/StarWars60.wav" type="audio/mp3">
+</audio>
+
+<div id="fire"></div>
+
+</div>
+
+
+
+<!-- PAGE 4 : GIFT -->
+
+<div class="page" id="page4">
+
+<div class="gift">
+🎁
+</div>
+
+<h1>
+A Gift For You ❤️
+</h1>
+
+<p>
+Open your special gift 💝
+</p>
+
+<button onclick="openGift()">
+Open Gift 🎀
+</button>
+
+</div>
+
+
+
+<!-- PAGE 5 : LOVE MESSAGE -->
+
+<div class="page" id="page5">
+
+<h1 class="love">
+❤️ Love You Meri Jaan ❤️
+</h1>
+
+<p>
+You are my happiness,<br>
+my smile and my everything 💖
+</p>
+
+<button onclick="next(6)">
+Final Surprise ✨
+</button>
+
+</div>
+
+
+
+<!-- PAGE 6 : FINAL -->
+
+<div class="page" id="page6">
+
+<h1>
+🎉 Again Happy Birthday My Love ❤️
+</h1>
+
+<p>
+May your life always be filled with<br>
+love, happiness and endless smiles ✨
+</p>
+
+<div class="firework">
+🎆 🎇 🎆
+</div>
+
+</div>
+
+
+
+<style>
+
+.cake{
+
+font-size:120px;
+animation:bounce 1s infinite;
+
+}
+
+
+@keyframes bounce{
+
+50%{
+transform:translateY(-25px);
+}
+
+}
+
+
+.gift{
+
+font-size:110px;
+animation:shake 1s infinite;
+
+}
+
+
+@keyframes shake{
+
+50%{
+transform:rotate(10deg);
+}
+
+}
+
+
+.love{
+
+font-family:'Great Vibes';
+font-size:70px;
+color:#fff;
+animation:glow 1s infinite alternate;
+
+}
+
+
+.firework{
+
+font-size:60px;
+animation:boom 1s infinite;
+
+}
+
+
+@keyframes boom{
+
+50%{
+transform:scale(1.5);
+}
+
+}
+
+
+
+.spark{
+
+position:absolute;
+font-size:30px;
+animation:fly 2s linear forwards;
+
+}
+
+
+@keyframes fly{
+
+from{
+transform:scale(0);
+opacity:1;
+}
+
+to{
+transform:translateY(-300px) scale(2);
+opacity:0;
+}
+
+}
+
+</style>
+
+
+
+<script>
+
+function next(page){
+
+document.querySelectorAll(".page")
+.forEach(p=>p.classList.remove("active"));
+
+document.getElementById("page"+page)
+.classList.add("active");
+
+}
+
+
+
+function cutCake(){
+
+document.getElementById("song").play();
+
+for(let i=0;i<30;i++){
+
+let s=document.createElement("div");
+
+s.className="spark";
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"%";
+s.style.bottom="40%";
+
+document.body.appendChild(s);
+
+setTimeout(()=>{
+s.remove();
+},2000);
+
+}
+
+
+setTimeout(()=>{
+
+next(4);
+
+},2500);
+
+
+}
+
+
+
+function openGift(){
+
+next(5);
+
+}
+
+
+</script>
+<style>
+
+/* Knife animation */
+
+.knife{
+
+font-size:60px;
+position:absolute;
+top:25%;
+animation:cut 1.5s ease;
+
+}
+
+
+@keyframes cut{
+
+0%{
+transform:translateX(-200px) rotate(-40deg);
+}
+
+50%{
+transform:translateX(0) rotate(20deg);
+}
+
+100%{
+transform:translateX(50px) rotate(0);
+}
+
+}
+
+
+
+/* Fireworks */
+
+.fire{
+
+position:absolute;
+font-size:35px;
+animation:explode 2s linear forwards;
+
+}
+
+
+@keyframes explode{
+
+0%{
+transform:scale(0);
+opacity:1;
+}
+
+100%{
+transform:translate(
+calc(-100px + 200px * var(--x)),
+calc(-100px + 200px * var(--y))
+)
+scale(2);
+opacity:0;
+}
+
+}
+
+</style>
+
+
+<script>
+
+
+// Better cake cut effect
+
+function cutCake(){
+
+document.getElementById("song").play();
+
+
+let knife=document.createElement("div");
+knife.className="knife";
+knife.innerHTML="🔪";
+
+document.body.appendChild(knife);
+
+
+
+for(let i=0;i<40;i++){
+
+let f=document.createElement("div");
+
+f.className="fire";
+f.innerHTML=["🎆","✨","💖","⭐"]
+[Math.floor(Math.random()*4)];
+
+
+f.style.left="50%";
+f.style.top="50%";
+
+f.style.setProperty("--x",Math.random());
+f.style.setProperty("--y",Math.random());
+
+
+document.body.appendChild(f);
+
+
+setTimeout(()=>{
+f.remove();
+},2000);
+
+
+}
+
+
+
+setTimeout(()=>{
+
+knife.remove();
+next(4);
+
+},2500);
+
+
+}
+
+
+
+// gift open animation
+
+function openGift(){
+
+let gift=document.querySelector(".gift");
+
+gift.innerHTML="💝";
+
+gift.style.transform="scale(1.5)";
+
+
+setTimeout(()=>{
+
+next(5);
+
+},1000);
+
+}
+
+
+</script>
